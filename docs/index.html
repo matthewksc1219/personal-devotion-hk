@@ -56,6 +56,15 @@ body.simple .adv{display:none}
 body.big{--fs:20px}body.xbig{--fs:23px}
 @media(max-width:560px){.hero{padding:12px 12px 0}.hero-img{aspect-ratio:4/3;border-radius:24px}.hero-text{left:16px;right:16px;bottom:14px}.hero-text h1{font-size:2em}.card{padding:20px 17px;border-radius:20px}.verse{font-size:1.28em}.task button{width:100%}main{padding:4px 12px 112px}nav button{padding:10px 12px}}
 @media(min-width:820px){.hero-img{aspect-ratio:21/9}.hero-text h1{font-size:3em}}
+.greet{max-width:920px;margin:16px auto 0;padding:0 16px}
+.greet-card{background:linear-gradient(135deg,#fffdf6,#ffefc9);border:1px solid #ecd29a;border-radius:22px;padding:18px 20px;box-shadow:0 10px 26px rgba(201,138,45,.14)}
+.greet-card h2{margin:0 0 4px;font-size:1.35em}.greet-card p{margin:0;color:#7a5c44}
+.morning-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.morning-links a{flex:1;text-align:center;background:linear-gradient(135deg,#e0a83e,#c98a2d);color:#fff!important;border:none;font-weight:800;box-shadow:0 8px 20px rgba(201,138,45,.32)}
+.morning-links a.yt{background:linear-gradient(135deg,#5a3a22,#3a2417)}
+#nameAsk{position:fixed;inset:0;background:rgba(43,26,16,.55);display:none;place-items:center;z-index:40;padding:20px}
+#nameAsk .box{background:#fff8ec;border-radius:26px;padding:28px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#nameAsk img{width:120px;height:120px;object-fit:cover;border-radius:50%;box-shadow:0 10px 26px rgba(201,138,45,.4)}
 </style>
 </head>
 <body>
@@ -70,8 +79,13 @@ body.big{--fs:20px}body.xbig{--fs:23px}
 <select id="mode" aria-label="Mode"><option value="simple">一般模式</option><option value="adv">進階模式</option></select>
 <select id="fsize" aria-label="Font size"><option value="">標準字</option><option value="big">大字</option><option value="xbig">特大字</option></select>
 </div></div>
+<div class="greet"><div class="greet-card">
+<h2 id="greetTitle">🌅 早晨</h2><p id="encourage"></p>
+<div class="morning-links"><a class="btn" href="https://matthewksc1219.github.io/morning-light-media/" target="_blank" rel="noopener">🌅 晨光網站</a><a class="btn yt" href="https://www.youtube.com/@MorningLightMediaHK" target="_blank" rel="noopener">▶ 晨光 YouTube 頻道</a></div>
+<p class="small" style="margin-top:10px">《個人靈修》係晨光傳播附屬產品，配合晨光《每日一節》《365日讀經》《聖經速讀》。</p>
+</div></div>
 <main>
-<div class="notice" role="note"><span class="lock-ic" aria-hidden="true">🔒</span><div><strong data-i="localT">所有資料只儲存於本機</strong><br><span data-i="local">所有靈修記錄、札記、禱告、感恩、設定只儲存於你自己裝置本機，唔上傳伺服器、唔使登入、冇雲端同步。換機或清瀏覽器資料，記錄會冇咗，請定期匯出備份。</span></div></div>
+<div class="notice" role="note"><span class="lock-ic" aria-hidden="true">🔒</span><div><strong data-i="localT">所有資料只儲存於本機</strong><br><span data-i="local">所有靈修記錄、札記、禱告、感恩、稱呼、設定只儲存於你自己裝置本機，唔上傳伺服器、唔使登入、冇雲端同步。換機或清瀏覽器資料，記錄會冇咗，請定期匯出備份。</span></div></div>
 
 <section class="page on" id="p-today">
 <div class="card verse-card"><h2 data-i="verseT">晨光《每日一節》</h2>
@@ -123,6 +137,7 @@ body.big{--fs:20px}body.xbig{--fs:23px}
 <section class="page" id="p-settings">
 <div class="card"><h2 data-i="privacyT">私隱：所有資料儲存於本機</h2>
 <p data-i="privacy">呢個公開版冇帳戶、冇登入、冇雲端同步、冇群組分享。所有靈修記錄、札記、禱告、感恩、設定只儲存於你自己裝置本機嘅瀏覽器，唔會上傳伺服器。換機、清瀏覽器資料或用無痕模式，記錄可能會冇咗，請定期匯出 JSON 備份。需要雲端同步同群組分享，請用 Space 版。</p>
+<h3>點稱呼你</h3><input id="nameSet" placeholder="你嘅稱呼（只存本機）" maxlength="20"><button id="nameSetBtn">儲存稱呼</button>
 <button id="hideBtn" data-i="hide">私密模式：遮住內容</button>
 <h3>PIN 鎖（只存本機雜湊）</h3>
 <input id="pin" type="password" inputmode="numeric" placeholder="設定 4–8 位 PIN，留空清除">
@@ -148,6 +163,12 @@ body.big{--fs:20px}body.xbig{--fs:23px}
 <input id="unlockPin" type="password" inputmode="numeric" placeholder="PIN" style="max-width:260px">
 <br><button class="primary" id="unlock" data-i="unlock">解鎖</button></div></div>
 
+<div id="nameAsk"><div class="box"><img src="lamb-hero.webp" alt="晨光小羊">
+<h2>你好，我係晨光小羊 🐑</h2><p>點稱呼你好呢？之後每日同你打招呼、俾一句鼓勵你。</p>
+<input id="nameInput" placeholder="例如：Kenny／阿珍／小明" maxlength="20" autocomplete="off">
+<button class="primary" id="nameSave" style="width:100%">好，就咁稱呼我</button>
+<button id="nameSkip" style="width:100%">略過，之後先講</button>
+<p class="small">稱呼只儲存於你自己裝置本機，唔上傳、唔使登入；之後可喺設定更改。</p></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY='personal-devotion-hk-v1';
@@ -226,8 +247,15 @@ $('#hideBtn').onclick=()=>{$('#lock').style.display='grid'};
 $('#unlock').onclick=async()=>{if(!S.settings.pin||await hash($('#unlockPin').value.trim())===S.settings.pin){$('#lock').style.display='none'}else toast('PIN ✕')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.settings.pin)$('#lock').style.display='grid'});
 $('#soap').value=D().soap||'';
-applyLang();loadMorning();
-if(S.settings.popup!==false&&S.settings.lastPopup!==today()){S.settings.lastPopup=today();save();setTimeout(()=>toast('🌅 '+t('localT')),600)}
+const ENCOURAGE=['今日一步就夠，慢慢嚟，主同你同行。','唔使完美，先親近主，今日會有新力量。','你嘅每一小步，主都看見、都珍惜。','抖一抖、深呼吸，今日嘅恩典夠你用。','漏咗都唔緊要，今日重新開始就係勇氣。','安靜一分鐘，心會慢慢定落嚟。','你唔係一個人行，主嘅手一直拖住你。','今日讀一節、祈一禱，已經好寶貴。','感恩一件小事，心就會亮一啲。','主嘅愛唔睇表現，今日安心嚟到佢面前。','慢慢嚟，成長係一日一日累積嘅。','今日嘅你，值得被鼓勵、被愛。','將擔憂交俾主，今日輕省啲行。','一節經文、一句禱告，今日就唔同。'];
+function dayEncourage(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return ENCOURAGE[n%ENCOURAGE.length]}
+function renderGreet(){const name=(S.settings.name||'').trim();const h=new Date().getHours();const hello=h<12?'早晨':h<18?'午安':'晚安';$('#greetTitle').textContent='🌅 '+hello+(name?'，'+name:'');$('#encourage').textContent=dayEncourage();const ns=$('#nameSet');if(ns)ns.value=name}
+$('#nameSave').onclick=()=>{S.settings.name=$('#nameInput').value.trim().slice(0,20);S.settings.nameAsked=true;save();$('#nameAsk').style.display='none';renderGreet();toast('🌅 '+(S.settings.name?S.settings.name+'，':'')+dayEncourage())};
+$('#nameSkip').onclick=()=>{S.settings.nameAsked=true;save();$('#nameAsk').style.display='none'};
+$('#nameSetBtn').onclick=()=>{S.settings.name=$('#nameSet').value.trim().slice(0,20);S.settings.nameAsked=true;save();renderGreet();toast(t('saved'))};
+applyLang();loadMorning();renderGreet();
+if(!S.settings.nameAsked)setTimeout(()=>{$('#nameAsk').style.display='grid'},700);
+if(S.settings.popup!==false&&S.settings.lastPopup!==today()){S.settings.lastPopup=today();save();setTimeout(()=>toast('🌅 '+((S.settings.name||'').trim()?S.settings.name+'，':'')+dayEncourage()),600)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
