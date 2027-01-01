@@ -53,3 +53,13 @@ TypeScript + React + Drizzle（SQLite），以 Muse Space 形式運行（`@hatch
 ## 授權
 
 MIT License，見 [LICENSE](LICENSE)。免費使用，冇廣告，冇付費牆。
+
+## 公開網頁版（GitHub Pages）
+
+公開版：https://matthewksc1219.github.io/personal-devotion-hk/
+
+**所有資料儲存於本機**：所有靈修記錄、札記、禱告、感恩、設定只儲存於用戶自己裝置本機嘅瀏覽器，唔上傳伺服器、唔使登入、冇雲端同步、冇群組分享。換機或清瀏覽器資料，記錄會冇咗，請定期匯出備份。需要雲端同步同群組分享，請用 Space 版。
+
+備份去自己雲端：匯出 JSON（或加密備份）後，用裝置分享選單揀 Google Drive／OneDrive App，或者開啟 Drive／OneDrive 網頁登入自己帳戶上載。備份檔由用戶自己上載去自己雲端，我哋唔接觸、唔儲存、唔經伺服器中轉，唔要求密碼或 API Key。還原就由雲端下載備份檔再匯入。加密備份密碼由用戶自設、唔儲存，唔記得密碼就解唔開。
+
+晨光宣傳文案（可直接用）：「晨光傳播附屬產品《個人靈修》公開版，免費、冇廣告、唔使登入：https://matthewksc1219.github.io/personal-devotion-hk/ 。所有靈修記錄、札記、禱告、感恩、設定只儲存於你自己裝置本機，唔上傳伺服器、冇雲端同步；換機或清瀏覽器資料會冇咗，記得定期匯出備份去自己 Google Drive／OneDrive。」
