@@ -91,7 +91,17 @@ body.big{--fs:20px}body.xbig{--fs:23px}
 <div class="card"><h2 data-i="exportT">匯出 / 備份</h2>
 <p class="small" data-i="exportNote">匯出檔案包含私人記錄，請妥善保管。換機前記得匯出，再喺新機匯入。</p>
 <button id="expJson">JSON 備份</button><button id="expCsv">CSV</button><button id="expMd">Markdown</button>
-<label class="btn"><span data-i="import">匯入 JSON</span><input type="file" id="imp" accept=".json" class="hidden"></label></div>
+<label class="btn"><span data-i="import">匯入 JSON</span><input type="file" id="imp" accept=".json" class="hidden"></label>
+<h3>備份去自己 Google Drive / OneDrive</h3>
+<p class="small">先撳「JSON 備份」下載備份檔，再開啟你自己嘅雲端上載入口，登入你自己帳戶揀資料夾上載；或者用裝置分享選單揀 Drive／OneDrive App。備份檔由你自己上載去你自己雲端，我哋唔接觸、唔儲存、唔經我哋伺服器中轉，亦唔會要求你俾密碼或 API Key。還原：由 Drive／OneDrive 下載備份檔，再喺上面「匯入 JSON」揀返個檔。</p>
+<button id="shareBackup">分享備份檔（揀 Drive／OneDrive App）</button>
+<a class="btn" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">開啟 Google Drive 上載</a>
+<a class="btn" href="https://onedrive.live.com/" target="_blank" rel="noopener">開啟 OneDrive 上載</a>
+<h3>加密備份（密碼自設、唔儲存）</h3>
+<p class="small">用你自設密碼加密備份檔先上載雲端更安全。密碼只喺你裝置用嚟加密，唔儲存、唔上傳；唔記得密碼就解唔開，請自己記好。</p>
+<input id="encPw" type="password" placeholder="自設加密密碼（最少 8 字元）" autocomplete="new-password">
+<button id="expEnc">下載加密備份</button>
+<label class="btn">匯入加密備份<input type="file" id="impEnc" accept=".json" class="hidden"></label></div>
 </section>
 
 <section class="page" id="p-settings">
@@ -168,6 +178,20 @@ $('#expJson').onclick=()=>download('personal-devotion-backup.json',JSON.stringif
 $('#expCsv').onclick=()=>{let c='date,done,notes\n';for(const[date,d]of Object.entries(S.days))c+=`${date},"${TASKS.filter(x=>d.done[x[0]]).length}/5","${Object.values(d.notes||{}).join(' ').replace(/"/g,'""')}"\n`;download('personal-devotion.csv',c,'text/csv')};
 $('#expMd').onclick=()=>{let c='# 個人靈修記錄（只存本機匯出）\n';for(const[date,d]of Object.entries(S.days).sort())c+=`\n## ${date}\n${Object.values(d.notes||{}).join('\n')}\n${d.soap||''}\n`;download('personal-devotion.md',c,'text/markdown')};
 $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(x=>{try{const j=JSON.parse(x);if(!j.days)throw 0;S=j;save();location.reload()}catch(_){toast('✕')}})};
+
+$('#shareBackup').onclick=async()=>{const f=new File([JSON.stringify(S,null,2)],'personal-devotion-backup.json',{type:'application/json'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'個人靈修備份'})}catch(e){}}
+else{download('personal-devotion-backup.json',JSON.stringify(S,null,2),'application/json');toast('已下載備份檔，請開啟 Drive／OneDrive 上載')}};
+async function encKey(pw,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+$('#expEnc').onclick=async()=>{const pw=$('#encPw').value;if(pw.length<8){toast('密碼最少 8 字元');return}
+const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await encKey(pw,salt),new TextEncoder().encode(JSON.stringify(S)));
+download('personal-devotion-encrypted-backup.json',JSON.stringify({app:'personal-devotion-hk',encrypted:true,kdf:'PBKDF2-SHA256-600000',salt:b64(salt),iv:b64(iv),data:b64(ct)}),'application/json');toast('加密備份已下載')};
+$('#impEnc').onchange=e=>{const f=e.target.files[0];if(!f)return;const pw=$('#encPw').value;if(pw.length<8){toast('先輸入加密密碼');return}
+f.text().then(async x=>{try{const j=JSON.parse(x);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(j.iv)},await encKey(pw,unb64(j.salt)),unb64(j.data));
+const data=JSON.parse(new TextDecoder().decode(pt));if(!data.days)throw 0;S=data;save();location.reload()}catch(_){toast('解唔開：密碼或檔案唔啱')}})};
 $('#addCustom').onclick=()=>{const v=$('#customName').value.trim();if(v){S.custom.push(v);$('#customName').value='';save();renderTasks()}};
 $('#saveSoap').onclick=()=>{D().soap=$('#soap').value;save();toast(t('saved'));renderRecords()};
 $('#search').oninput=renderRecords;
