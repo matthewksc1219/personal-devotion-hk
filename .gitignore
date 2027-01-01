@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.space-build/
+audits/
+app.db
+app.db-shm
+app.db-wal
+blobs/
+.env
+*.env

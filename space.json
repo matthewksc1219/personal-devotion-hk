@@ -1,0 +1,13 @@
+{
+  "description": "晨光傳播附屬產品《個人靈修》：每日早禱、讀經札記、午禱、晚禱、感恩分享，配合晨光《每日一節》《365日讀經之旅》《聖經速讀》。",
+  "entry": "client/dist/index.html",
+  "name": "個人靈修",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "ge-ren-ling-xiu",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ]
+}
