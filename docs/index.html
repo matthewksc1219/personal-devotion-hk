@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>個人靈修 Personal Devotion HK｜晨光傳播附屬產品</title>
+<meta name="description" content="晨光傳播附屬產品《個人靈修》公開版：免費、冇廣告、唔使登入。所有靈修記錄、札記、禱告、感恩、設定只儲存於用戶自己裝置本機，唔上傳伺服器。">
+<meta name="theme-color" content="#3a2417">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#2b1a10;--card:#fff8ec;--ink:#3a2417;--muted:#7a5c44;--gold:#c98a2d;--gold2:#f2c66d;--line:#ecd9b8;--ok:#2e7d4f;--fs:17px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#241407,#3a2417 220px,#f7ead2 221px);color:var(--ink);font-size:var(--fs);line-height:1.55}
+header{color:#fff3d6;padding:22px 18px 14px;max-width:860px;margin:auto}
+header .brand{font-size:.85em;letter-spacing:.08em;color:var(--gold2)}
+header h1{margin:.15em 0;font-size:1.9em}
+header p{margin:.3em 0;color:#ffe9bd}
+main{max-width:860px;margin:auto;padding:0 14px 110px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(58,36,23,.08)}
+.card h2{margin:.1em 0 .5em;font-size:1.25em}
+.verse{font-size:1.2em;line-height:1.7}
+.ref{color:var(--gold);font-weight:700}
+.small{font-size:.88em;color:var(--muted)}
+.notice{background:#fff1cf;border:1px solid var(--gold2);border-radius:14px;padding:14px 16px;margin:14px 0}
+button,.btn{display:inline-block;border:1px solid var(--gold);background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;font-size:1em;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0;min-height:44px}
+button.primary{background:var(--gold);color:#fff;font-weight:700}
+button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea,input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:1em;background:#fff;margin:6px 0}
+.task{border-top:1px solid var(--line);padding:14px 0}
+.task:first-of-type{border-top:none}
+.progress{height:12px;background:#efe0c2;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(43,26,16,.97);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:9}
+nav button{background:none;border:none;color:#ffe9bd;font-size:.95em;margin:0;padding:8px 10px}
+nav button.on{color:#fff;font-weight:800;text-decoration:underline}
+section.page{display:none}section.page.on{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.hidden{display:none!important}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#3a2417;color:#fff3d6;padding:10px 18px;border-radius:99px;display:none;z-index:20;max-width:92vw;text-align:center}
+#lock{position:fixed;inset:0;background:#241407;color:#fff3d6;display:none;place-items:center;z-index:30;padding:20px;text-align:center}
+body.simple .adv{display:none}
+body.big{--fs:20px}body.xbig{--fs:23px}
+@media(max-width:560px){header h1{font-size:1.55em}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand" data-i="brand">晨光傳播附屬產品 · 免費 · 冇廣告</div>
+<h1 data-i="title">個人靈修</h1>
+<p data-i="sub">早禱 · 讀經札記 · 午禱 · 晚禱 · 感恩，一日一步。</p>
+<div class="row" style="max-width:520px">
+<select id="lang" aria-label="Language"><option value="tc">繁體中文</option><option value="sc">简体中文</option><option value="en">English</option></select>
+<select id="mode" aria-label="Mode"><option value="simple">一般模式</option><option value="adv">進階模式</option></select>
+<select id="fsize" aria-label="Font size"><option value="">標準字</option><option value="big">大字</option><option value="xbig">特大字</option></select>
+</div>
+</header>
+<main>
+<div class="notice" role="note"><strong data-i="localT">所有資料只儲存於本機</strong><br><span data-i="local">所有靈修記錄、札記、禱告、感恩、設定只儲存於你自己裝置本機，唔上傳伺服器、唔使登入、冇雲端同步。換機或清瀏覽器資料，記錄會冇咗，請定期匯出備份。</span></div>
+
+<section class="page on" id="p-today">
+<div class="card"><h2 data-i="verseT">晨光《每日一節》</h2>
+<div id="verseBox"><p class="small" data-i="loading">載入緊晨光今日經文…</p></div>
+<div class="row"><a class="btn" href="https://matthewksc1219.github.io/morning-light-media/" target="_blank" rel="noopener" data-i="morningSite">晨光網站</a>
+<a class="btn" href="https://www.youtube.com/@MorningLightMediaHK" target="_blank" rel="noopener" data-i="morningYt">晨光 YouTube</a></div></div>
+
+<div class="card"><h2><span data-i="todayT">今日任務</span> <span id="todayDate" class="small"></span></h2>
+<div class="progress"><i id="bar"></i></div><p class="small" id="progText"></p>
+<div id="tasks"></div></div>
+
+<div class="card adv"><h2 data-i="customT">自訂任務</h2>
+<input id="customName" placeholder="例如：為家人代禱 5 分鐘">
+<button class="primary" id="addCustom" data-i="add">新增</button>
+<div id="customList"></div></div>
+</section>
+
+<section class="page" id="p-read">
+<div class="card"><h2 data-i="r365T">晨光《365日讀經之旅》</h2><div id="r365"><p class="small" data-i="loading2">載入緊…</p></div>
+<button id="r365Done"></button></div>
+<div class="card"><h2 data-i="suduT">晨光《聖經速讀》</h2><div id="sudu"><p class="small">載入緊…</p></div>
+<button id="suduDone"></button>
+<p><a class="btn" href="https://www.youtube.com/@MorningLightMediaHK" target="_blank" rel="noopener" data-i="watchYt">去晨光 YouTube 睇</a></p></div>
+<div class="card adv"><h2 data-i="noteT">讀經札記（SOAP）</h2>
+<textarea id="soap" rows="7" placeholder="經文觀察 S / 領受 O / 應用 A / 禱告 P"></textarea>
+<button class="primary" id="saveSoap" data-i="save">儲存到本機</button></div>
+</section>
+
+<section class="page" id="p-records">
+<div class="card"><h2 data-i="recordsT">記錄回看</h2>
+<input id="search" placeholder="搜尋札記、感恩、禱告…">
+<div id="records"></div></div>
+<div class="card"><h2 data-i="exportT">匯出 / 備份</h2>
+<p class="small" data-i="exportNote">匯出檔案包含私人記錄，請妥善保管。換機前記得匯出，再喺新機匯入。</p>
+<button id="expJson">JSON 備份</button><button id="expCsv">CSV</button><button id="expMd">Markdown</button>
+<label class="btn"><span data-i="import">匯入 JSON</span><input type="file" id="imp" accept=".json" class="hidden"></label></div>
+</section>
+
+<section class="page" id="p-settings">
+<div class="card"><h2 data-i="privacyT">私隱：所有資料儲存於本機</h2>
+<p data-i="privacy">呢個公開版冇帳戶、冇登入、冇雲端同步、冇群組分享。所有靈修記錄、札記、禱告、感恩、設定只儲存於你自己裝置本機嘅瀏覽器，唔會上傳伺服器。換機、清瀏覽器資料或用無痕模式，記錄可能會冇咗，請定期匯出 JSON 備份。需要雲端同步同群組分享，請用 Space 版。</p>
+<button id="hideBtn" data-i="hide">私密模式：遮住內容</button>
+<h3>PIN 鎖（只存本機雜湊）</h3>
+<input id="pin" type="password" inputmode="numeric" placeholder="設定 4–8 位 PIN，留空清除">
+<button id="setPin" data-i="setPin">設定 PIN</button></div>
+<div class="card adv"><h2 data-i="popupT">溫和提示</h2>
+<label><input type="checkbox" id="popupOn" style="width:auto"> <span data-i="popupOn">每日提示（最多一次，唔煩）</span></label>
+<p class="small" data-i="popupNote">提示只會喺你打開 App 時出現一次，寫緊札記唔會彈出遮住。</p></div>
+<div class="card"><h2 data-i="aboutT">關於</h2>
+<p class="small">晨光傳播附屬產品《個人靈修》公開版 · 免費、冇廣告、MIT 開源<br>
+<a href="https://github.com/matthewksc1219/personal-devotion-hk" target="_blank" rel="noopener">GitHub 程式碼</a> ·
+<a href="https://matthewksc1219.github.io/morning-light-media/" target="_blank" rel="noopener">晨光傳播網站</a><br>
+經文引自《聖經》和合本（1919，公有領域），每日一節跟晨光傳播。</p></div>
+</section>
+</main>
+<nav>
+<button data-p="p-today" class="on" data-i="nToday">今日</button>
+<button data-p="p-read" data-i="nRead">讀經</button>
+<button data-p="p-records" data-i="nRecords">記錄</button>
+<button data-p="p-settings" data-i="nSettings">設定</button>
+</nav>
+<div id="toast"></div>
+<div id="lock"><div><h2>🔒 個人靈修</h2><p data-i="lockNote">內容已遮住，輸入 PIN 解鎖。</p>
+<input id="unlockPin" type="password" inputmode="numeric" placeholder="PIN" style="max-width:260px">
+<br><button class="primary" id="unlock" data-i="unlock">解鎖</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='personal-devotion-hk-v1';
+let S=JSON.parse(localStorage.getItem(KEY)||'{}');
+S.days=S.days||{};S.custom=S.custom||[];S.settings=S.settings||{lang:'tc',mode:'simple',fsize:'',popup:true};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const D=()=>S.days[today()]=S.days[today()]||{done:{},notes:{},soap:''};
+const I={
+tc:{brand:'晨光傳播附屬產品 · 免費 · 冇廣告',title:'個人靈修',sub:'早禱 · 讀經札記 · 午禱 · 晚禱 · 感恩，一日一步。',localT:'所有資料只儲存於本機',local:'所有靈修記錄、札記、禱告、感恩、設定只儲存於你自己裝置本機，唔上傳伺服器、唔使登入、冇雲端同步。換機或清瀏覽器資料，記錄會冇咗，請定期匯出備份。',verseT:'晨光《每日一節》',loading:'載入緊晨光今日經文…',loading2:'載入緊…',morningSite:'晨光網站',morningYt:'晨光 YouTube',todayT:'今日任務',customT:'自訂任務',add:'新增',r365T:'晨光《365日讀經之旅》',suduT:'晨光《聖經速讀》',watchYt:'去晨光 YouTube 睇',noteT:'讀經札記（SOAP）',save:'儲存到本機',recordsT:'記錄回看',exportT:'匯出 / 備份',exportNote:'匯出檔案包含私人記錄，請妥善保管。換機前記得匯出，再喺新機匯入。',import:'匯入 JSON',privacyT:'私隱：所有資料儲存於本機',privacy:'呢個公開版冇帳戶、冇登入、冇雲端同步、冇群組分享。所有靈修記錄、札記、禱告、感恩、設定只儲存於你自己裝置本機嘅瀏覽器，唔會上傳伺服器。換機、清瀏覽器資料或用無痕模式，記錄可能會冇咗，請定期匯出 JSON 備份。需要雲端同步同群組分享，請用 Space 版。',hide:'私密模式：遮住內容',setPin:'設定 PIN',popupT:'溫和提示',popupOn:'每日提示（最多一次，唔煩）',popupNote:'提示只會喺你打開 App 時出現一次，寫緊札記唔會彈出遮住。',aboutT:'關於',nToday:'今日',nRead:'讀經',nRecords:'記錄',nSettings:'設定',lockNote:'內容已遮住，輸入 PIN 解鎖。',unlock:'解鎖',done:'完成',undo:'取消完成',saved:'已儲存到本機',verseFail:'今日經文暫時攞唔到，唔會用舊經文扮今日。請去晨光網站睇今日《每日一節》。',markRead:'標記今日已讀',readDone:'今日已讀 ✓（撳取消）'},
+sc:{brand:'晨光传播附属产品 · 免费 · 无广告',title:'个人灵修',sub:'早祷 · 读经札记 · 午祷 · 晚祷 · 感恩，一日一步。',localT:'所有资料只储存于本机',local:'所有灵修记录、札记、祷告、感恩、设定只储存于你自己装置本机，不上传服务器、无需登入、无云端同步。换机或清浏览器资料，记录会消失，请定期汇出备份。',verseT:'晨光《每日一节》',loading:'载入晨光今日经文…',loading2:'载入中…',morningSite:'晨光网站',morningYt:'晨光 YouTube',todayT:'今日任务',customT:'自订任务',add:'新增',r365T:'晨光《365日读经之旅》',suduT:'晨光《圣经速读》',watchYt:'去晨光 YouTube 看',noteT:'读经札记（SOAP）',save:'储存到本机',recordsT:'记录回看',exportT:'汇出 / 备份',exportNote:'汇出档案包含私人记录，请妥善保管。换机前记得汇出，再在新机汇入。',import:'汇入 JSON',privacyT:'私隐：所有资料储存于本机',privacy:'这个公开版无帐户、无登入、无云端同步、无群组分享。所有灵修记录、札记、祷告、感恩、设定只储存于你自己装置本机的浏览器，不会上传服务器。换机、清浏览器资料或用无痕模式，记录可能会消失，请定期汇出 JSON 备份。需要云端同步和群组分享，请用 Space 版。',hide:'私密模式：遮住内容',setPin:'设定 PIN',popupT:'温和提示',popupOn:'每日提示（最多一次）',popupNote:'提示只会在你打开 App 时出现一次，写札记时不会弹出遮住。',aboutT:'关于',nToday:'今日',nRead:'读经',nRecords:'记录',nSettings:'设定',lockNote:'内容已遮住，输入 PIN 解锁。',unlock:'解锁',done:'完成',undo:'取消完成',saved:'已储存到本机',verseFail:'今日经文暂时取不到，不会用旧经文冒充今日。请去晨光网站看今日《每日一节》。',markRead:'标记今日已读',readDone:'今日已读 ✓（按取消）'},
+en:{brand:'A Morning Light Media companion · Free · No ads',title:'Personal Devotion',sub:'Morning prayer · Bible journal · Midday · Evening · Gratitude.',localT:'All data stays on this device',local:'All devotion records, journals, prayers, gratitude notes and settings are stored only on your own device. Nothing is uploaded, no sign-in, no cloud sync. Changing device or clearing browser data will erase records — export a backup regularly.',verseT:'Morning Light: Verse of the Day',loading:'Loading today\u2019s verse…',loading2:'Loading…',morningSite:'Morning Light site',morningYt:'Morning Light YouTube',todayT:'Today',customT:'Custom tasks',add:'Add',r365T:'365-Day Bible Reading',suduT:'Bible Speed-Read',watchYt:'Watch on YouTube',noteT:'Bible journal (SOAP)',save:'Save on device',recordsT:'Records',exportT:'Export / backup',exportNote:'Exports contain private records. Export before changing device, then import on the new one.',import:'Import JSON',privacyT:'Privacy: all data on this device',privacy:'This public version has no account, no sign-in, no cloud sync and no group sharing. All records are stored only in this browser on your device and never uploaded. Changing device, clearing browser data or private browsing may erase them — export a JSON backup regularly. For cloud sync and group sharing, use the Space version.',hide:'Privacy mode: hide content',setPin:'Set PIN',popupT:'Gentle reminder',popupOn:'Daily reminder (once, never nagging)',popupNote:'Shown once when you open the app; never while writing.',aboutT:'About',nToday:'Today',nRead:'Reading',nRecords:'Records',nSettings:'Settings',lockNote:'Content hidden. Enter PIN to unlock.',unlock:'Unlock',done:'Done',undo:'Undo',saved:'Saved on device',verseFail:'Today\u2019s verse could not be loaded; we will not pass off an old verse as today\u2019s. Please visit Morning Light.',markRead:'Mark read today',readDone:'Read today ✓ (tap to undo)'}};
+const TASKS=[['morning','早禱','早祷','Morning prayer','ACTS：敬拜、認罪、感恩、祈求，安靜一分鐘。'],['bible','讀經＋札記','读经＋札记','Bible + journal','跟晨光365讀經，寫低一句領受。'],['noon','午禱','午祷','Midday prayer','停一停，為今日下半場交託。'],['evening','晚禱','晚祷','Evening prayer','Examen：回顧今日，邊度見到神？'],['thanks','寫 1 個感恩','写 1 个感恩','One gratitude','寫低今日一件感恩事。']];
+function t(k){return (I[S.settings.lang]||I.tc)[k]||I.tc[k]||k}
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+function applyLang(){$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.documentElement.lang=S.settings.lang==='en'?'en':S.settings.lang==='sc'?'zh-Hans':'zh-Hant-HK';renderTasks();renderRecords();renderReadBtns()}
+function renderTasks(){const d=D();$('#todayDate').textContent=today();
+$('#tasks').innerHTML=TASKS.map(([id,tc,sc,en,desc])=>{const name=S.settings.lang==='en'?en:S.settings.lang==='sc'?sc:tc;const done=d.done[id];
+return `<div class="task"><strong>${done?'✅':'○'} ${name}</strong><p class="small">${desc}</p>
+<textarea data-note="${id}" rows="2" placeholder="…">${(d.notes[id]||'').replace(/</g,'&lt;')}</textarea>
+<button data-done="${id}" class="${done?'done':''}">${done?t('undo'):t('done')}</button></div>`}).join('');
+$$('[data-done]').forEach(b=>b.onclick=()=>{const d=D();d.done[b.dataset.done]=!d.done[b.dataset.done];save();renderTasks()});
+$$('[data-note]').forEach(x=>x.onchange=()=>{D().notes[x.dataset.note]=x.value;save();toast(t('saved'))});
+const n=TASKS.filter(x=>d.done[x[0]]).length;$('#bar').style.width=(n/5*100)+'%';$('#progText').textContent=n+' / 5';
+$('#customList').innerHTML=S.custom.map((c,i)=>`<div class="task"><strong>${c.replace(/</g,'&lt;')}</strong> <button data-del="${i}">✕</button></div>`).join('');
+$$('[data-del]').forEach(b=>b.onclick=()=>{S.custom.splice(+b.dataset.del,1);save();renderTasks()})}
+function renderRecords(){const q=($('#search').value||'').toLowerCase();
+const rows=Object.keys(S.days).sort().reverse().map(date=>{const d=S.days[date];const txt=[...Object.values(d.notes||{}),d.soap||''].join(' ');
+if(q&&!txt.toLowerCase().includes(q))return'';const n=TASKS.filter(x=>d.done&&d.done[x[0]]).length;
+return `<div class="task"><strong>${date}</strong> <span class="small">${n}/5</span><p>${txt.replace(/</g,'&lt;')||'<span class="small">—</span>'}</p></div>`}).join('');
+$('#records').innerHTML=rows||'<p class="small">—</p>'}
+function renderReadBtns(){const d=D();$('#r365Done').textContent=d.done.r365?t('readDone'):t('markRead');$('#suduDone').textContent=d.done.sudu?t('readDone'):t('markRead')}
+async function loadMorning(){const base='https://matthewksc1219.github.io/morning-light-media/';
+const td=today(),[y,m]=td.split('-');
+try{const r=await fetch(`${base}daily-verse/${y}/${m}/${td}.json`);if(!r.ok)throw 0;const v=await r.json();
+$('#verseBox').innerHTML=`<p class="verse">「${v.verse}」</p><p class="ref">${v.reference}</p><p class="small">${v.translation||''}</p>${v.devotion?`<p>${v.devotion}</p>`:''}${v.prayer?`<p class="small">${v.prayer}</p>`:''}${v.source_url?`<a class="btn" href="${v.source_url}" target="_blank" rel="noopener">YouTube《每日一節》</a>`:''}`}
+catch(e){$('#verseBox').innerHTML=`<p>${t('verseFail')}</p>`}
+for(const [id,path] of [['r365','reading365/index.json'],['sudu','sudu/index.json']]){
+try{const r=await fetch(base+path);const j=await r.json();const e=(j.entries||[]).find(x=>x.date===td)||(j.entries||[]).slice(-1)[0];
+$('#'+id).innerHTML=e?`<p class="verse">${e.range}</p><p class="small">${e.date} · Day ${e.day}${e.date!==td?'（晨光今日資料未更新，顯示最近一日）':''}</p>${e.reflection?`<a class="btn" href="${base}${e.reflection}" target="_blank" rel="noopener">反思文件</a>`:''}`:'<p class="small">—</p>'}
+catch(e){$('#'+id).innerHTML=`<p class="small">${t('verseFail')}</p>`}}}
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}
+$('#expJson').onclick=()=>download('personal-devotion-backup.json',JSON.stringify(S,null,2),'application/json');
+$('#expCsv').onclick=()=>{let c='date,done,notes\n';for(const[date,d]of Object.entries(S.days))c+=`${date},"${TASKS.filter(x=>d.done[x[0]]).length}/5","${Object.values(d.notes||{}).join(' ').replace(/"/g,'""')}"\n`;download('personal-devotion.csv',c,'text/csv')};
+$('#expMd').onclick=()=>{let c='# 個人靈修記錄（只存本機匯出）\n';for(const[date,d]of Object.entries(S.days).sort())c+=`\n## ${date}\n${Object.values(d.notes||{}).join('\n')}\n${d.soap||''}\n`;download('personal-devotion.md',c,'text/markdown')};
+$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(x=>{try{const j=JSON.parse(x);if(!j.days)throw 0;S=j;save();location.reload()}catch(_){toast('✕')}})};
+$('#addCustom').onclick=()=>{const v=$('#customName').value.trim();if(v){S.custom.push(v);$('#customName').value='';save();renderTasks()}};
+$('#saveSoap').onclick=()=>{D().soap=$('#soap').value;save();toast(t('saved'));renderRecords()};
+$('#search').oninput=renderRecords;
+$('#r365Done').onclick=()=>{D().done.r365=!D().done.r365;save();renderReadBtns()};
+$('#suduDone').onclick=()=>{D().done.sudu=!D().done.sudu;save();renderReadBtns()};
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('section.page').forEach(x=>x.classList.remove('on'));$('#'+b.dataset.p).classList.add('on');window.scrollTo(0,0)});
+$('#lang').value=S.settings.lang;$('#mode').value=S.settings.mode;$('#fsize').value=S.settings.fsize||'';
+document.body.classList.toggle('simple',S.settings.mode!=='adv');document.body.className+=(S.settings.fsize?' '+S.settings.fsize:'');
+$('#lang').onchange=e=>{S.settings.lang=e.target.value;save();applyLang();loadMorning()};
+$('#mode').onchange=e=>{S.settings.mode=e.target.value;save();document.body.classList.toggle('simple',e.target.value!=='adv')};
+$('#fsize').onchange=e=>{S.settings.fsize=e.target.value;save();document.body.classList.remove('big','xbig');if(e.target.value)document.body.classList.add(e.target.value)};
+$('#popupOn').checked=S.settings.popup!==false;$('#popupOn').onchange=e=>{S.settings.popup=e.target.checked;save()};
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pdhk:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#setPin').onclick=async()=>{const v=$('#pin').value.trim();S.settings.pin=v?await hash(v):'';save();toast(t('saved'))};
+$('#hideBtn').onclick=()=>{$('#lock').style.display='grid'};
+$('#unlock').onclick=async()=>{if(!S.settings.pin||await hash($('#unlockPin').value.trim())===S.settings.pin){$('#lock').style.display='none'}else toast('PIN ✕')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.settings.pin)$('#lock').style.display='grid'});
+$('#soap').value=D().soap||'';
+applyLang();loadMorning();
+if(S.settings.popup!==false&&S.settings.lastPopup!==today()){S.settings.lastPopup=today();save();setTimeout(()=>toast('🌅 '+t('localT')),600)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
