@@ -6,16 +6,16 @@
 <title>個人靈修 Personal Devotion HK｜晨光傳播附屬產品</title>
 <meta name="description" content="晨光傳播附屬產品《個人靈修》公開版：免費、冇廣告、唔使登入。所有靈修記錄、札記、禱告、感恩、設定只儲存於用戶自己裝置本機，唔上傳伺服器。">
 <meta name="theme-color" content="#3a2417">
-<meta name="app-version" content="2027.01.01-v6">
+<meta name="app-version" content="2027.01.01-v7">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="個人靈修">
-<link rel="manifest" href="manifest.webmanifest?v=20270101-v6">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20270101-v6">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20270101-v6">
-<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20270101-v6">
+<link rel="manifest" href="manifest.webmanifest?v=20270101-v7">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20270101-v7">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20270101-v7">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20270101-v7">
 <style>
 :root{--ink:#3a2417;--muted:#8a6a4f;--gold:#c98a2d;--gold2:#f2c66d;--cream:#fff8ec;--line:#f0ddba;--ok:#2e7d4f;--fs:17px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -135,7 +135,7 @@ details.rec summary{cursor:pointer;min-height:44px;padding:6px 0}details.rec p{m
 </head>
 <body>
 <header class="hero">
-<div class="hero-img"><img src="lamb-hero.webp?v=20270101-v6" alt="晨光小羊喺暖金晨光下讀經">
+<div class="hero-img"><img src="lamb-hero.webp?v=20270101-v7" alt="晨光小羊喺暖金晨光下讀經">
 <span class="brand" data-i="brand">晨光傳播附屬產品 · 免費 · 冇廣告</span>
 <div class="hero-text"><h1 data-i="title">個人靈修</h1>
 <p data-i="sub">早禱 · 讀經 · 午禱 · 晚禱 · 感恩</p></div></div>
@@ -153,7 +153,7 @@ details.rec summary{cursor:pointer;min-height:44px;padding:6px 0}details.rec p{m
 <p class="local-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i="localT">所有資料只儲存於本機</span></p>
 </div></div>
 <div class="card verse-card"><h2 data-i="verseT">晨光《每日一節》</h2>
-<div id="verseBox"><p class="small" data-i="loading">載入緊晨光今日經文…</p></div>
+<p class="small" id="verseUpdated"></p><div id="verseBox"><p class="small" data-i="loading">載入緊晨光今日經文…</p></div>
 </div>
 
 <div class="card"><h2><span data-i="todayT">今日任務</span> <span id="todayDate" class="small"></span></h2>
@@ -168,6 +168,7 @@ details.rec summary{cursor:pointer;min-height:44px;padding:6px 0}details.rec p{m
 </section>
 
 <section class="page" id="p-read">
+<p class="small" id="readUpdated" style="margin:12px 2px 0"></p>
 <div class="card"><h2 data-i="r365T">晨光《365日讀經之旅》</h2><div id="r365"><p class="small" data-i="loading2">載入緊…</p></div><div class="action-row" id="r365Actions"><button id="r365Done"></button></div></div>
 <div class="card video-card"><h2 data-i="suduT">晨光《聖經速讀》</h2><div id="sudu"><p class="small">載入緊今日速讀…</p></div></div>
 <div class="card"><h2>讀經進度</h2><p class="small" id="readStats">—</p><p class="small">365日讀經同聖經速讀嘅已讀日數，只計你喺本機標記過嘅日子。</p></div>
@@ -216,7 +217,7 @@ details.rec summary{cursor:pointer;min-height:44px;padding:6px 0}details.rec p{m
 <a href="https://matthewksc1219.github.io/morning-light-media/" target="_blank" rel="noopener">晨光傳播網站</a><br>
 經文引自《聖經》和合本（1919，公有領域），每日一節跟晨光傳播。</p></div>
 </section>
-<p class="version">個人靈修公開版 · 版本 2027.01.01-v6</p>
+<p class="version">個人靈修公開版 · 版本 2027.01.01-v7</p>
 </main>
 <nav aria-label="主導覽">
 <button data-p="p-today" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="4" fill="currentColor" stroke="none"/><path d="M12 5V3M5.6 7.6 4.2 6.2M18.4 7.6l1.4-1.4M3 18h18M7 21h10"/></svg><span data-i="nToday">今日</span></button>
@@ -229,7 +230,7 @@ details.rec summary{cursor:pointer;min-height:44px;padding:6px 0}details.rec p{m
 <input id="unlockPin" type="password" inputmode="numeric" placeholder="PIN" style="max-width:260px">
 <br><button class="primary" id="unlock" data-i="unlock">解鎖</button></div></div>
 
-<div id="nameAsk"><div class="box"><img src="lamb-hero.webp?v=20270101-v6" alt="晨光小羊">
+<div id="nameAsk"><div class="box"><img src="lamb-hero.webp?v=20270101-v7" alt="晨光小羊">
 <h2>你好，我係晨光小羊</h2><p>點稱呼你好呢？之後每日同你打招呼、俾一句鼓勵你。</p>
 <input id="nameInput" placeholder="例如：Kenny／阿珍／小明" maxlength="20" autocomplete="off">
 <button class="primary" id="nameSave" style="width:100%">好，就咁稱呼我</button>
@@ -278,23 +279,24 @@ $('#records').innerHTML=rows||`<div class="task"><strong>今日未寫，唔緊�
 const c=$('#recCount');if(c)c.textContent='共 '+Object.keys(S.days).length+' 日記錄，顯示 '+shown+' 日（撳日期睇詳情）';
 const g=$('#goToday');if(g)g.onclick=()=>document.querySelector('nav button[data-p="p-today"]').click()}
 function renderReadBtns(){const d=D();const r=$('#r365Done'),u=$('#suduDone');const L=S.settings.lang==='en'?['365 read ✓','Mark 365 read','Speed-read ✓','Mark speed-read']:S.settings.lang==='sc'?['365已读 ✓','标记365已读','速读已读 ✓','标记速读已读']:['365已讀 ✓','標記365已讀','速讀已讀 ✓','標記速讀已讀'];if(r){r.textContent=d.done.r365?L[0]:L[1];r.classList.toggle('done',!!d.done.r365)}if(u){u.textContent=d.done.sudu?L[2]:L[3];u.classList.toggle('done',!!d.done.sudu)}const st=$('#readStats');if(st){const days=Object.values(S.days);st.textContent='365日讀經已讀 '+days.filter(x=>x.done&&x.done.r365).length+' 日 · 聖經速讀已讀 '+days.filter(x=>x.done&&x.done.sudu).length+' 日'}}
-async function loadMorning(){const base='https://matthewksc1219.github.io/morning-light-media/';
+let lastMorningFetch=0;
+async function loadMorning(){lastMorningFetch=Date.now();const base='https://matthewksc1219.github.io/morning-light-media/';const bust='?t='+Date.now();const upd='影片連結更新時間：'+new Date().toLocaleString('zh-HK',{hour12:false})+'（每日07:00後自動攞晨光最新資料）';const vu=$('#verseUpdated'),ru=$('#readUpdated');if(vu)vu.textContent=upd;if(ru)ru.textContent=upd;
 const td=today(),[y,m]=td.split('-');
 const esc=x=>String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const ytOf=e=>{const u=(e&&(e.youtube||e.youtube_url||e.video_url||e.playlist_url||e.source_url))||'';return /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(u)?u:'https://www.youtube.com/@MorningLightMediaHK'};
 const ytIsEp=u=>/youtu\.be\/|youtube\.com\/(watch|shorts|live|playlist)/.test(u);
 const YT_FALLBACK={'2027-01-01':{r365:'https://youtu.be/6MNtZA4RnUc'}}; // Beatrice核實今日365 Day1；晨光JSON有該集連結時自動優先用JSON，此後備只啱當日
-const ytFor=(kind,e)=>{const u=ytOf(e);if(ytIsEp(u))return u;const f=e&&YT_FALLBACK[e.date]&&YT_FALLBACK[e.date][kind];return f||u};
-try{const r=await fetch(`${base}daily-verse/${y}/${m}/${td}.json`);if(!r.ok)throw 0;const v=await r.json();
+const ytFor=(kind,e)=>{if(!e||e.date!==today())return 'https://www.youtube.com/@MorningLightMediaHK';const u=ytOf(e);if(ytIsEp(u))return u;const f=e&&YT_FALLBACK[e.date]&&YT_FALLBACK[e.date][kind];return f||u};
+try{const r=await fetch(`${base}daily-verse/${y}/${m}/${td}.json${bust}`,{cache:'no-store'});if(!r.ok)throw 0;const v=await r.json();
 $('#verseBox').innerHTML=`<p class="verse">「${v.verse}」</p><p class="ref">${v.reference}</p><p class="small">${v.translation||''}</p>${v.devotion?`<p>${v.devotion}</p>`:''}${v.prayer?`<p class="small">${v.prayer}</p>`:''}${v.source_url&&ytIsEp(v.source_url)?`<a class="yt-main" href="${esc(v.source_url)}" target="_blank" rel="noopener">▶ 睇今日《每日一節》影片</a>`:''}`}
 catch(e){$('#verseBox').innerHTML=`<p>${t('verseFail')}</p>`}
-try{const r=await fetch(base+'reading365/index.json');const j=await r.json();const e=(j.entries||[]).find(x=>x.date===td)||(j.entries||[]).slice(-1)[0];
+try{const r=await fetch(base+'reading365/index.json'+bust,{cache:'no-store'});const j=await r.json();const e=(j.entries||[]).find(x=>x.date===td)||(j.entries||[]).slice(-1)[0];
 $('#r365').innerHTML=e?`<p class="verse">${esc(e.range)}</p><p class="small">${esc(e.date)} · Day ${esc(e.day)}${e.date!==td?'（晨光今日資料未更新，顯示最近一日）':''}</p><a class="yt-main" href="${esc(ytFor('r365',e))}" target="_blank" rel="noopener">▶ ${ytIsEp(ytFor('r365',e))?'睇今日365影片':'去晨光 YouTube 頻道搵今日365影片'}</a>${ytIsEp(ytFor('r365',e))?'':'<p class="small yt-sub">該集影片連結待晨光每日資料更新，暫去頻道搵今日《365日讀經》。</p>'}`:'<p class="small">—</p>';
 if(e&&e.reflection&&!$('#r365Reflect')){const a=document.createElement('a');a.id='r365Reflect';a.className='btn';a.href=base+e.reflection;a.target='_blank';a.rel='noopener';a.textContent='365反思文件';$('#r365Actions').prepend(a)}}
 catch(e){$('#r365').innerHTML=`<p class="small">${t('verseFail')}</p>`}
-try{const r=await fetch(base+'sudu/index.json');const j=await r.json();const e=(j.entries||[]).find(x=>x.date===td)||(j.entries||[]).slice(-1)[0];
+try{const r=await fetch(base+'sudu/index.json'+bust,{cache:'no-store'});const j=await r.json();const e=(j.entries||[]).find(x=>x.date===td)||(j.entries||[]).slice(-1)[0];
 if(e){const yt=ytFor('sudu',e);const isChannel=!ytIsEp(yt);
-$('#sudu').innerHTML=`<a class="video-thumb" href="${esc(yt)}" target="_blank" rel="noopener" aria-label="去晨光 YouTube 睇聖經速讀 ${esc(e.range)}"><img src="lamb-hero.webp?v=20270101-v6" alt="晨光小羊"><span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="video-meta"><strong>聖經速讀 · ${esc(e.range)}</strong><span>${esc(e.date)} · Day ${esc(e.day)}${e.date!==td?'（晨光今日資料未更新，顯示最近一日）':''}</span></span></a>
+$('#sudu').innerHTML=`<a class="video-thumb" href="${esc(yt)}" target="_blank" rel="noopener" aria-label="去晨光 YouTube 睇聖經速讀 ${esc(e.range)}"><img src="lamb-hero.webp?v=20270101-v7" alt="晨光小羊"><span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="video-meta"><strong>聖經速讀 · ${esc(e.range)}</strong><span>${esc(e.date)} · Day ${esc(e.day)}${e.date!==td?'（晨光今日資料未更新，顯示最近一日）':''}</span></span></a>
 <a class="yt-main" href="${esc(yt)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>${isChannel?'去晨光 YouTube 頻道搵今日速讀':t('watchYt')}</a>
 ${isChannel?'<p class="small yt-sub">該集影片連結待晨光每日資料更新，暫去頻道搵今日《聖經速讀》。</p>':''}
 <div class="action-row">${e.reflection?`<a class="btn" href="${base}${esc(e.reflection)}" target="_blank" rel="noopener">速讀反思</a>`:''}<button id="suduDone"></button></div>`;
@@ -346,7 +348,9 @@ $('#nameSetBtn').onclick=()=>{S.settings.name=$('#nameSet').value.trim().slice(0
 applyLang();loadMorning();renderGreet();
 if(!S.settings.nameAsked)setTimeout(()=>{$('#nameAsk').style.display='grid'},700);
 if(S.settings.popup!==false&&S.settings.lastPopup!==today()){S.settings.lastPopup=today();save();setTimeout(()=>toast(((S.settings.name||'').trim()?S.settings.name+'，':'')+dayEncourage()),600)}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=20270101-v6').then(r=>r.update()).catch(()=>{});
+setInterval(()=>{const n=new Date();if(n.getHours()>=7&&Date.now()-lastMorningFetch>10*60*1000)loadMorning()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date().getHours()>=7&&Date.now()-lastMorningFetch>10*60*1000)loadMorning()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=20270101-v7').then(r=>r.update()).catch(()=>{});
 </script>
 </body>
 </html>
